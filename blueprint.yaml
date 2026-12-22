@@ -62,6 +62,16 @@ spec:
     # connection row.
     integrations: [github, cloudflare]
     apiKeyRole: admin          # secret writes need the admin floor
+    # saas-baselines-free-plan FP5: Payload builds its config and collections
+    # on a cold request, far past the Workers Free plan's 10 ms of CPU, so this
+    # baseline is not made to fit the free plan; it says so before a build.
+    # orun.work shows it as a setup row to confirm; the console marks the card.
+    also:
+      - id: cloudflare-workers-paid
+        title: Cloudflare Workers Paid plan
+        detail: Payload CMS needs more CPU per request than the free plan's 10 ms allows.
+        provider: cloudflare
+        url: https://dash.cloudflare.com/?to=/:account/workers/plans
 
   # Every input is collected by the console: keys are lowercase (the
   # platform's reader refuses anything else), every one carries the `pattern`
